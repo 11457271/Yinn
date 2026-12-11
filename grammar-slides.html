@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>語法點簡報製作提示詞生成器</title><style>*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#48372e;font:16px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:24px}section{background:white;border:1px solid #e3d4c5;padding:22px;margin:18px 0;border-radius:10px}h1{font-size:26px}label{display:block;margin:12px 0 4px;font-weight:600}input,select,textarea{width:100%;padding:10px;border:1px solid #cdb5a2;border-radius:5px;font:inherit}textarea{min-height:110px}fieldset{border:1px solid #e3d4c5;margin:16px 0}fieldset label{display:inline-block;margin:5px 15px 5px 0;font-weight:400}input[type=checkbox]{width:auto}button{background:#80634f;color:white;border:0;border-radius:6px;padding:10px 15px;font:inherit;margin:5px 5px 5px 0;cursor:pointer}a{color:#80634f}small{color:#796252}#output{min-height:240px}</style></head><body><main><a href="index.html">← 返回備課首頁</a><h1>語法點簡報製作提示詞生成器</h1><p>依照學生程度，整理語法說明、例句與課堂練習。</p><section><form id="form"><label for="book">教材／課次（選填）</label><input id="book"><label for="level">學習程度</label><select id="level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select><label for="audience">教學對象（選填）</label><input id="audience" placeholder="例如：越南籍大學生"><label for="grammar">目標語法點</label><input id="grammar" required placeholder="例如：除了……以外，還……"><label for="examples">教師提供的例句（選填）</label><textarea id="examples" placeholder="除了學中文以外，我還學書法。"></textarea><label for="count">簡報頁數</label><select id="count"><option>4</option><option selected>6</option><option>8</option><option>10</option></select><fieldset><legend>補充教學內容</legend><label><input type="checkbox" value="常見偏誤與修正" checked> 常見偏誤</label><label><input type="checkbox" value="圖片或情境示意建議" checked> 情境示意</label><label><input type="checkbox" value="雙人問答活動"> 雙人活動</label><label><input type="checkbox" value="練習題與答案" checked> 練習與答案</label></fieldset><button type="submit">生成提示詞</button><button type="button" id="demo">載入示例</button><button type="reset">清除</button></form></section><section><h2>生成結果</h2><textarea id="output" readonly placeholder="提示詞會顯示在這裡。"></textarea><button id="copy">複製提示詞</button><small id="status" role="status"></small><p><small>本工具離線整理提示詞，不直接生成簡報。請將結果貼到生成式 AI，並由教師核對。</small></p></section></main><script>
+const $=id=>document.getElementById(id);
+function generate(){const g=$('grammar').value.trim();if(!g){$('output').value='';$('status').textContent='請輸入語法點。';return;}const extras=[...document.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);$('output').value=`你是一位華語教師，請製作繁體中文語法教學簡報文字腳本。
+教材：${$('book').value.trim()||'未指定'}
+程度：${$('level').value}
+對象：${$('audience').value.trim()||'華語第二語言學習者'}
+目標語法：${g}
+教師例句：${$('examples').value.trim()||'未提供，請自行設計符合程度的例句'}
+頁數：${$('count').value} 頁
+
+教學要求：
+1. 從生活情境引入，說明語法的形式、意義與使用情境。
+2. 提供自然例句，保留教師提供的原句；若有疑義，另外提醒，不自行改寫。
+3. 依程度安排由易到難的練習或理解檢核。
+4. 補充內容：${extras.join('、')||'無'}。如選擇練習與答案，請將答案另列。
+5. 依指定頁數分配內容，每頁提供標題與簡短文字；不新增目標語法。
+6. 使用台灣華語，避免超出程度的詞彙；不要假稱引用未提供的課文。
+請以逐頁格式輸出，並核對語法說明及例句。`;$('status').textContent='已生成提示詞。';}
+$('form').onsubmit=e=>{e.preventDefault();generate()};$('demo').onclick=()=>{$('level').value='A2';$('audience').value='越南籍大學生';$('grammar').value='除了……以外，還……';$('examples').value='除了學中文以外，我還學書法。';generate()};$('form').onreset=()=>{$('output').value='';$('status').textContent=''};$('copy').onclick=async()=>{if(!$('output').value){$('status').textContent='請先生成提示詞。';return;}try{await navigator.clipboard.writeText($('output').value);$('status').textContent='已複製。'}catch(e){$('output').select();$('status').textContent=document.execCommand('copy')?'已複製。':'請手動複製選取的文字。'}};
+</script></body></html>
